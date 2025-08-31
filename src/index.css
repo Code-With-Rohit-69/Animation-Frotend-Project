@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: font1;
+  src: url(fonts/Lausanne-300.woff2);
+}
+
+@font-face {
+  font-family: font2;
+  src: url(fonts/Lausanne-500.woff2);
+}
+
+::selection {
+  background-color: #d3fd50;
+  color: #000;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.link {
+  background-color: red;
+}
+
+.link:hover .move-link {
+  height: 100%;
+  opacity: 1;
+}
+
+.moveX {
+  animation: moveAnimation 7s linear 0s infinite;
+}
+
+.cross-icon:hover .cross {
+  background-color: #d3fd50;
+}
+
+.navbar-aside:hover .bar-lines {
+  background-color: #000;
+}
+
+.projectImage {
+  transition: all .2s ease-in 0s;
+}
+
+.projectDiv:hover .projectImage {
+  transform: scale(1.1);
+}
+
+.projectDiv:hover .project-text {
+  display: block;
+}
+
+@keyframes moveAnimation {
+  from {
+    transform: translateX(0);
+  }
+  to {  
+    transform: translateX(-100%);
+  }
+}
+
+/* 
+@media (max-width: 750px) {
+  .agence-para-div {
+    padding-left: 10%;
+  }
+} */
