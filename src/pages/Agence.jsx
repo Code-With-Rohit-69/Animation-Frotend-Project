@@ -3,9 +3,14 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 
+import Image7 from "../assets/image7.jpg";
+import Image10 from "../assets/image10.jpg";
+
 const Agence = () => {
   const imageDivRef = useRef(null);
   const imageRef = useRef(null);
+  const fixedImage1Ref = useRef(null);
+  const fixedImage2Ref = useRef(null);
 
   const images = import.meta.glob("../assets/image*.jpg", { eager: true });
   const imageArray = Object.values(images).map((img) => img.default);
@@ -40,9 +45,20 @@ const Agence = () => {
     });
   });
 
+  useGSAP(function () {
+    gsap.to("#page2", {
+      backgroundColor: "#000",
+      scrollTrigger: {
+        trigger: "#page2",
+        start: "top 0%",
+        toggleActions: "play reverse play reverse",
+      },
+    });
+  });
+
   return (
     <div className="parent">
-      <div id="page1" className="py-1">
+      <div id="page1" className="py-1 mb-[20vw]">
         <div
           ref={imageDivRef}
           className="w-[15vw] h-[20vw] absolute rounded-3xl left-[30vw] -z-10 overflow-hidden "
@@ -50,7 +66,7 @@ const Agence = () => {
           <img
             src={imageArray[0]}
             alt={`Images`}
-            clbassName="object-cover h-full"
+            className="object-cover h-full"
             ref={imageRef}
           />
         </div>
@@ -61,7 +77,7 @@ const Agence = () => {
             </h1>
           </div>
           <div className="pl-[50%]  agence-para-div">
-            <p className="text-[3.3vw] tracking-wider  text-black">
+            <p className="text-[3.3vw] tracking-wider font-bold text-black">
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Notre curiosité
               nourrit notre créativité. On reste humbles et on dit non aux gros
               egos, même le vôtre. Une marque est vivlante. Elle a des valeusrs,
@@ -88,7 +104,20 @@ const Agence = () => {
           </p>
         </div>
       </div>
-      <div className="section2 h-screen relative mt-[30vw]"></div>
+      <div id="page2" className="section2 min-h-screen relative ">
+        <div className="w-full h-[100vh] relative flex justify-center">
+          <img
+            ref={fixedImage1Ref}
+            src={Image7}
+            className="absolute h-full w-[380px] z-10 object-cover rounded-2xl"
+          />
+          <img
+            ref={fixedImage2Ref}
+            src={Image10}
+            className="absolute h-full w-[380px] -z-10 object-cover rounded-2xl"
+          />
+        </div>
+      </div>
     </div>
   );
 };
